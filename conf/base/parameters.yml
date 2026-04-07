@@ -1,0 +1,134 @@
+# =============================================================================
+# PARÁMETROS DEL PROYECTO — Evaluacion1
+# =============================================================================
+# Variables configurables para los pipelines de limpieza, transformación
+# y análisis de datos. Centralizar aquí facilita la reproducibilidad.
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# DETECCIÓN Y TRATAMIENTO DE OUTLIERS
+# -----------------------------------------------------------------------------
+
+outliers:
+  # Método IQR: un valor es outlier si está fuera de [Q1 - k*IQR, Q3 + k*IQR]
+  iqr_multiplicador: 1.5
+
+  # Salarios (empleados): rango razonable en pesos chilenos
+  salario:
+    minimo: 300000
+    maximo: 10000000
+
+  # Puntajes de evaluación: escala esperada 1.0 a 7.0
+  puntajes:
+    minimo: 1.0
+    maximo: 7.0
+
+  # Días de ausencia: rango razonable
+  dias_ausencia:
+    minimo: 1
+    maximo: 30
+
+# -----------------------------------------------------------------------------
+# ESTRATEGIAS DE IMPUTACIÓN DE VALORES NULOS
+# -----------------------------------------------------------------------------
+
+imputacion:
+  # Columnas numéricas: "mediana", "media", "moda", "drop" o un valor fijo
+  numericas:
+    salario: "mediana"
+    dias: "mediana"
+    horas: "mediana"
+    nota_final: "mediana"
+    puntaje_desempeno: "mediana"
+    competencias_tecnicas: "mediana"
+    competencias_blandas: "mediana"
+
+  # Columnas categóricas: "moda", "desconocido", "drop" o un valor fijo
+  categoricas:
+    departamento: "desconocido"
+    cargo: "desconocido"
+    tipo_contrato: "desconocido"
+    jornada: "desconocido"
+    tipo_ausencia: "desconocido"
+    nombre_curso: "desconocido"
+    estado: "desconocido"
+    justificada: "desconocido"
+    evaluador: "desconocido"
+
+  # Columnas de identificación: "drop" (eliminar filas sin ID)
+  identificadores:
+    id_empleado: "drop"
+    nombre: "desconocido"
+    rut: "desconocido"
+
+# -----------------------------------------------------------------------------
+# NORMALIZACIÓN DE CATEGORÍAS
+# -----------------------------------------------------------------------------
+
+normalizacion:
+  # Método para estandarizar texto categórico
+  # Opciones: "title" (Primera Mayúscula), "upper" (TODO MAYÚSCULA), "lower" (todo minúscula)
+  metodo_texto: "title"
+
+  # Eliminar espacios extra al inicio/final
+  strip_espacios: true
+
+  # Mapeo de departamentos (normalización manual si es necesario)
+  departamentos:
+    - "Operaciones"
+    - "RRHH"
+    - "Ventas"
+    - "TI"
+    - "Logística"
+    - "Finanzas"
+    - "Marketing"
+    - "Legal"
+
+  # Tipos de ausencia normalizados
+  tipos_ausencia:
+    - "Licencia Médica"
+    - "Licencia Maternal"
+    - "Vacaciones"
+    - "Permiso"
+    - "Falta Injustificada"
+
+  # Estados de capacitación normalizados
+  estados_capacitacion:
+    - "Completado"
+    - "En curso"
+    - "Inscrito"
+    - "Abandonado"
+
+# -----------------------------------------------------------------------------
+# FORMATOS DE FECHA
+# -----------------------------------------------------------------------------
+
+fechas:
+  # Formato de salida unificado
+  formato_salida: "%Y-%m-%d"
+
+  # Formatos de entrada a detectar (en orden de prioridad)
+  formatos_entrada:
+    - "%Y-%m-%d"
+    - "%d/%m/%Y"
+    - "%Y-%m-%d %H:%M:%S.%f"
+
+# -----------------------------------------------------------------------------
+# LIMPIEZA DE CARACTERES EXTRAÑOS
+# -----------------------------------------------------------------------------
+
+limpieza_caracteres:
+  # Caracteres a remover de columnas numéricas (salario)
+  salario:
+    remover:
+      - "$"
+      - "~"
+      - " aprox"
+
+# -----------------------------------------------------------------------------
+# DUPLICADOS
+# -----------------------------------------------------------------------------
+
+duplicados:
+  # Estrategia: "first" (mantener primera), "last" (mantener última), "drop" (eliminar todas)
+  estrategia: "first"

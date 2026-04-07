@@ -1,4 +1,133 @@
-# Here you can define all your datasets by using simple YAML syntax.
-#
-# Documentation for this file format can be found in "The Data Catalog"
-# Link: https://docs.kedro.org/en/stable/catalog-data/introduction/#data-catalog
+# =============================================================================
+# DATA CATALOG — Evaluacion1
+# =============================================================================
+# Define todos los datasets del proyecto organizados por capas de datos.
+# Documentación: https://docs.kedro.org/en/stable/catalog-data/introduction/
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# CAPA 01_RAW — Datos crudos (solo lectura, nunca se modifican)
+# -----------------------------------------------------------------------------
+
+raw_empleados:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/empleados.csv
+  load_args:
+    encoding: latin1
+
+raw_ausencias:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/ausencias.csv
+  load_args:
+    encoding: latin1
+
+raw_capacitaciones:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/capacitaciones.csv
+  load_args:
+    encoding: latin1
+
+raw_evaluaciones:
+  type: pandas.CSVDataset
+  filepath: data/01_raw/evaluaciones.csv
+  load_args:
+    encoding: latin1
+
+# -----------------------------------------------------------------------------
+# CAPA 02_INTERMEDIATE — Datos limpiados individualmente
+# -----------------------------------------------------------------------------
+# Cada dataset ha sido limpiado de forma individual:
+# - Eliminación de duplicados
+# - Normalización de categorías (strip + title/upper)
+# - Unificación de formatos de fecha (a ISO yyyy-mm-dd)
+# - Limpieza de caracteres extraños ($, ~, aprox)
+# - Tratamiento de valores nulos
+# - Corrección de tipos de datos
+# -----------------------------------------------------------------------------
+
+int_empleados:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/empleados_limpios.csv
+  load_args:
+    encoding: latin1
+  save_args:
+    encoding: utf-8
+
+int_ausencias:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/ausencias_limpias.csv
+  load_args:
+    encoding: latin1
+  save_args:
+    encoding: utf-8
+
+int_capacitaciones:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/capacitaciones_limpias.csv
+  load_args:
+    encoding: latin1
+  save_args:
+    encoding: utf-8
+
+int_evaluaciones:
+  type: pandas.CSVDataset
+  filepath: data/02_intermediate/evaluaciones_limpias.csv
+  load_args:
+    encoding: latin1
+  save_args:
+    encoding: utf-8
+
+# -----------------------------------------------------------------------------
+# CAPA 03_PRIMARY — Datos integrados (merge/join entre tablas)
+# -----------------------------------------------------------------------------
+# Datos combinados y listos para análisis y feature engineering.
+# Resultado de unir las tablas limpias mediante id_empleado.
+# -----------------------------------------------------------------------------
+
+prm_empleados_evaluaciones:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/empleados_evaluaciones.csv
+  save_args:
+    encoding: utf-8
+
+prm_empleados_ausencias:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/empleados_ausencias.csv
+  save_args:
+    encoding: utf-8
+
+prm_empleados_capacitaciones:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/empleados_capacitaciones.csv
+  save_args:
+    encoding: utf-8
+
+prm_dataset_maestro:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/dataset_maestro.csv
+  save_args:
+    encoding: utf-8
+
+prm_dataset_maestro_raw:
+  type: pandas.CSVDataset
+  filepath: data/03_primary/dataset_maestro_raw.csv
+  save_args:
+    encoding: utf-8
+
+# -----------------------------------------------------------------------------
+# CAPA 08_REPORTING — Reportes y métricas de calidad
+# -----------------------------------------------------------------------------
+# Tablas resumen, métricas y datos para visualizaciones finales.
+# -----------------------------------------------------------------------------
+
+rep_reporte_calidad:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/reporte_calidad.csv
+
+rep_metricas_limpieza:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/metricas_limpieza.csv
+
+rep_resumen_empleados:
+  type: pandas.CSVDataset
+  filepath: data/08_reporting/resumen_empleados.csv
